@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load restaurant_tags %}
+
+{% block content %}
+<h1>Меню ресторана</h1>
+
+<p>Всего блюд: {{ dishes.count|add:10|default:"0" }}</p>
+
+<p>Всего блюд в базе: {% total_dishes %}</p>
+
+{% show_categories %}
+
+<h2>Популярные блюда:</h2>
+<div class="dishes">
+    {% for dish in popular_dishes %}
+    <div class="dish">
+        <h3><a href="{{ dish.get_absolute_url }}">{{ dish.name }}</a></h3>
+        <p>Цена: {{ dish.price }} руб.</p>
+        <p>Острота: {{ dish.get_spicy_level_display }}</p>
+        <p>Популярность: {{ dish.popularity }}</p>
+    </div>
+    {% endfor %}
+</div>
+
+<h2>Неострые блюда:</h2>
+<div class="dishes">
+    {% for dish in non_spicy_dishes %}
+    <div class="dish">
+        <h3><a href="{{ dish.get_absolute_url }}">{{ dish.name }}</a></h3>
+        <p>Цена: {{ dish.price }} руб.</p>
+        <p>Острота: {{ dish.get_spicy_level_display }}</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+<div class="categories">
+    <h3>Категории блюд:</h3>
+    <ul>
+        {% for category in categories %}
+        <li>{{ category.name }} ({{ category.num_dishes }} блюд)</li>
+        {% endfor %}
+    </ul>
+</div>

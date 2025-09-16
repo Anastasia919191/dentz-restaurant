@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>{{ dish.name }}</h1>
+<p><strong>Цена:</strong> {{ dish.price }} руб.</p>
+<p><strong>Описание:</strong> {{ dish.description }}</p>
+<p><strong>Категория:</strong> {{ dish.category.name }}</p>
+<p><strong>Уровень остроты:</strong> {{ dish.get_spicy_level_display }}</p>
+<p><strong>Популярность:</strong> {{ dish.popularity }}</p>
+<p><strong>Дата добавления:</strong> {{ dish.created_at|date:"d.m.Y H:i" }}</p>
+
+<a href="{% url 'menu_list' %}">← Назад к меню</a>
+{% endblock %}

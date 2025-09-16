@@ -1,0 +1,13 @@
+<h1>Демонстрация запросов</h1>
+
+<h2>Chaining filters:</h2>
+{% for dish in available_dishes %}
+    <p>{{ dish.name }} - {{ dish.price }}</p>
+{% endfor %}
+
+<h2>values_list():</h2>
+{% for name in dish_names %}
+    <p>{{ name }}</p>
+{% endfor %}
+
+<h2>count(): {{ user_count }} пользователей</h2>
